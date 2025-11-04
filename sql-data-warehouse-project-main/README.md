@@ -106,3 +106,21 @@ data-warehouse-project/
 Hi there! I'm **Saksham Kumar **, also known as **Data With Saksham**. I’m an IT professional on a mission to share knowledge and make working with data enjoyable and engaging!
 
 Let's stay in touch! Feel free to connect with me on the following platforms:
+---
+
+## ⚙️ Continuous Integration
+
+[![SQL Lint](https://github.com/saksham-star/SQL-DATA-WAREHOUSE/actions/workflows/sql-quality.yml/badge.svg)](https://github.com/saksham-star/SQL-DATA-WAREHOUSE/actions/workflows/sql-quality.yml)
+
+This repository includes a GitHub Actions workflow that lints SQL files using sqlfluff on every push and pull request. The workflow lives in `.github/workflows/sql-quality.yml` and will fail if sqlfluff finds linting issues in the `scripts/` or `tests/` directories.
+
+Run the linter locally (recommended to use a virtual environment):
+
+```powershell
+python -m pip install --upgrade pip
+pip install sqlfluff
+# lint the SQL in this project
+sqlfluff lint scripts tests
+```
+
+If you'd like to pin the dependency, see `requirements.txt` included at the repository root.

@@ -1,0 +1,32 @@
+name: SQL quality
+
+on:
+  push:
+    paths:
+      - 'sql-data-warehouse-project-main/**'
+  pull_request:
+    paths:
+      - 'sql-data-warehouse-project-main/**'
+
+jobs:
+  sql-lint:
+    name: Lint SQL with sqlfluff
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install sqlfluff
+        run: |
+          python -m pip install --upgrade pip
+          pip install sqlfluff
+
+      - name: Run sqlfluff lint
+        run: |
+          # Lint SQL files under scripts/ and tests/
+          sqlfluff lint sql-data-warehouse-project-main/scripts sql-data-warehouse-project-main/tests
